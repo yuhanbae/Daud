@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radjo Kaos Advertising — Solusi Cetak & Reklame Jambi</title>
+<meta name="description" content="Radjo Kaos Advertising: sablon kaos satuan, baliho, banner, cetak 3D, dan laser cutting. Solusi cetak & reklame satu pintu di Jambi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17140f;
+    --ink-deep:#100d09;
+    --paper:#f2ebda;
+    --paper-dim:#e6ddc7;
+    --red:#c43a2e;
+    --gold:#d6a419;
+    --teal:#2e7b70;
+    --line: rgba(242,235,218,0.14);
+    --display: 'Anton', sans-serif;
+    --body: 'Work Sans', sans-serif;
+    --mono: 'Space Mono', monospace;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img,svg{display:block; max-width:100%;}
+
+  a{color:inherit;}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding-inline:24px;
+  }
+
+  /* subtle canvas grain */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    opacity:0.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  :focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+
+  /* ---------- registration mark (signature element) ---------- */
+  .regmark{
+    width:16px; height:16px;
+    flex-shrink:0;
+  }
+  .regmark circle{ fill:none; stroke:currentColor; stroke-width:1.4; }
+  .regmark line{ stroke:currentColor; stroke-width:1.4; }
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:40;
+    background:rgba(23,20,15,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-block:16px;
+  }
+  .logo{
+    font-family:var(--display);
+    font-size:20px;
+    letter-spacing:0.02em;
+    text-decoration:none;
+    display:flex;
+    flex-direction:column;
+    line-height:1;
+  }
+  .logo span{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:0.18em;
+    color:var(--teal);
+    margin-top:4px;
+  }
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:32px;
+    list-style:none;
+  }
+  .nav-links a{
+    text-decoration:none;
+    font-size:14px;
+    font-weight:500;
+    color:var(--paper);
+    opacity:0.85;
+  }
+  .nav-links a:hover{ opacity:1; color:var(--gold); }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:var(--mono);
+    font-size:13px;
+    font-weight:700;
+    text-decoration:none;
+    padding:12px 20px;
+    border-radius:2px;
+    letter-spacing:0.02em;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn-primary{
+    background:var(--red);
+    color:var(--paper);
+  }
+  .btn-primary:hover{ background:#a83025; transform:translateY(-1px); }
+  .btn-ghost{
+    border:1px solid var(--line);
+    color:var(--paper);
+  }
+  .btn-ghost:hover{ border-color:var(--gold); color:var(--gold); }
+  .nav .btn{ padding:10px 16px; font-size:12px; }
+  .menu-toggle{
+    display:none;
+    background:none; border:none; color:var(--paper);
+    font-family:var(--mono); font-size:12px;
+    letter-spacing:0.1em;
+    cursor:pointer;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding-block:100px 90px;
+    overflow:hidden;
+  }
+  .hero .wrap{ position:relative; z-index:1; }
+  .hero-eyebrow{ margin-bottom:22px; }
+  .hero-title{
+    font-family:var(--display);
+    font-size:clamp(52px, 11vw, 118px);
+    line-height:0.92;
+    text-transform:uppercase;
+    position:relative;
+    width:fit-content;
+  }
+  .hero-title .layer{
+    display:block;
+    position:relative;
+  }
+  .hero-title .layer .ghost{
+    position:absolute; inset:0;
+    color:transparent;
+    -webkit-text-stroke:0px;
+  }
+  /* registration-offset animation: three ink plates converge on load */
+  .hero-title span.plate{
+    display:block;
+    position:relative;
+  }
+  .hero-title span.plate::before,
+  .hero-title span.plate::after{
+    content:attr(data-text);
+    position:absolute;
+    inset:0;
+    z-index:-1;
+  }
+  .hero-title .plate-1{ color:var(--paper); }
+  .hero-title .plate-1::before{ color:var(--red); animation:reg-red 1.1s cubic-bezier(.16,.8,.3,1) both; }
+  .hero-title .plate-1::after{ color:var(--teal); animation:reg-teal 1.1s cubic-bezier(.16,.8,.3,1) both; }
+  .hero-title .plate-2{ color:var(--gold); margin-top:2px; }
+  .hero-title .plate-2::before{ color:var(--red); animation:reg-red2 1.1s cubic-bezier(.16,.8,.3,1) both; }
+
+  @keyframes reg-red{ 0%{ transform:translate(-14px,10px);} 100%{ transform:translate(-2px,2px);} }
+  @keyframes reg-teal{ 0%{ transform:translate(14px,-10px);} 100%{ transform:translate(2px,-2px);} }
+  @keyframes reg-red2{ 0%{ transform:translate(10px,8px);} 100%{ transform:translate(2px,2px);} }
+
+  .hero-sub{
+    max-width:540px;
+    margin-top:28px;
+    font-size:17px;
+    color:var(--paper-dim);
+  }
+  .hero-cta{
+    display:flex;
+    gap:16px;
+    margin-top:38px;
+    flex-wrap:wrap;
+  }
+  .hero-marks{
+    position:absolute;
+    top:40px; right:24px;
+    display:flex;
+    gap:14px;
+    color:var(--paper);
+    opacity:0.35;
+  }
+
+  /* ---------- section shell ---------- */
+  section{ position:relative; z-index:1; }
+  .section{ padding-block:88px; }
+  .section-alt{ background:var(--ink-deep); }
+  .section-head{ max-width:640px; margin-bottom:52px; }
+  .section-head h2{
+    font-family:var(--display);
+    font-size:clamp(32px, 5vw, 48px);
+    text-transform:uppercase;
+    line-height:1.05;
+    margin-top:14px;
+    color:var(--paper);
+  }
+
+  /* ---------- about ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:64px;
+    align-items:center;
+  }
+  .about-copy p{ color:var(--paper-dim); font-size:16px; margin-top:16px; }
+  .about-copy p:first-child{ margin-top:0; }
+
+  .swatch-board{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+  }
+  .swatch{
+    aspect-ratio:1;
+    border:1px solid var(--line);
+    border-radius:2px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:0.08em;
+    color:var(--paper-dim);
+  }
+  .swatch .dot{ width:22px; height:22px; border-radius:50%; }
+  .swatch:nth-child(1) .dot{ background:var(--red); }
+  .swatch:nth-child(2) .dot{ background:var(--gold); }
+  .swatch:nth-child(3) .dot{ background:var(--teal); }
+  .swatch:nth-child(4) .dot{ background:var(--paper); }
+  .swatch:nth-child(5){ border-color:var(--gold); color:var(--gold); }
+  .swatch:nth-child(6) .dot{ border:1.4px solid var(--paper-dim); background:transparent; }
+
+  /* ---------- services ---------- */
+  .service-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .service-card{
+    position:relative;
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:3px;
+    padding:28px 24px 26px;
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .service-card::before{
+    /* perforated ticket edge */
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0; height:1px;
+    background-image:repeating-linear-gradient(90deg, rgba(23,20,15,0.35) 0 6px, transparent 6px 12px);
+  }
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:22px;
+  }
+  .card-code{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.1em;
+    color:var(--red);
+    font-weight:700;
+  }
+  .card-icon{ width:34px; height:34px; color:var(--ink); }
+  .service-card h3{
+    font-family:var(--display);
+    font-size:24px;
+    text-transform:uppercase;
+    line-height:1.05;
+    margin-bottom:10px;
+  }
+  .service-card p{
+    font-size:14.5px;
+    color:#413c30;
+    margin-bottom:18px;
+  }
+  .card-spec{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    color:var(--teal);
+    border-top:1px dashed rgba(23,20,15,0.25);
+    padding-top:14px;
+  }
+  /* stamp reveal on hover/focus */
+  .stamp{
+    position:absolute;
+    top:20px; right:20px;
+    width:76px; height:76px;
+    border:1.6px solid var(--red);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--red);
+    font-family:var(--mono);
+    font-size:8px;
+    text-align:center;
+    letter-spacing:0.06em;
+    transform:scale(1.3) rotate(-18deg);
+    opacity:0;
+    transition:opacity .25s ease, transform .25s ease;
+    pointer-events:none;
+    z-index:2;
+  }
+  .service-card:hover .stamp,
+  .service-card:focus-within .stamp{
+    opacity:0.9;
+    transform:scale(1) rotate(-12deg);
+  }
+
+  /* ---------- why us ---------- */
+  .why-strip{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .why-item{
+    background:var(--ink);
+    padding:32px 24px;
+  }
+  .why-item .regmark{ color:var(--gold); margin-bottom:16px; }
+  .why-item h3{
+    font-family:var(--body);
+    font-weight:700;
+    font-size:16px;
+    margin-bottom:8px;
+  }
+  .why-item p{ font-size:13.5px; color:var(--paper-dim); }
+
+  /* ---------- cta footer ---------- */
+  .cta-footer{
+    background:var(--ink-deep);
+    padding-block:90px 40px;
+    position:relative;
+  }
+  .cta-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:32px;
+    padding-bottom:56px;
+    border-bottom:1px solid var(--line);
+  }
+  .cta-head h2{
+    font-family:var(--display);
+    font-size:clamp(30px,5vw,46px);
+    text-transform:uppercase;
+    max-width:560px;
+    line-height:1.05;
+  }
+  .cta-head p{ color:var(--paper-dim); max-width:380px; margin-top:14px; }
+  .contact-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:32px;
+    padding-block:44px;
+  }
+  .contact-block .eyebrow{ margin-bottom:10px; }
+  .contact-block p, .contact-block a{
+    font-size:15px;
+    text-decoration:none;
+    color:var(--paper);
+  }
+  .bottom-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:28px;
+    border-top:1px solid var(--line);
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--paper-dim);
+    letter-spacing:0.04em;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .bottom-bar .regmark{ color:var(--gold); }
+  .bottom-left{ display:flex; align-items:center; gap:10px; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .hero-title span.plate::before,
+    .hero-title span.plate::after{ animation:none !important; }
+    .service-card, .stamp{ transition:none !important; }
+  }
+
+  @media (max-width:900px){
+    .about-grid{ grid-template-columns:1fr; gap:40px; }
+    .service-grid{ grid-template-columns:repeat(2,1fr); }
+    .why-strip{ grid-template-columns:repeat(2,1fr); }
+    .contact-grid{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- gallery ---------- */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+    gap:20px;
+  }
+  .gallery-card{
+    background:var(--paper);
+    border-radius:4px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+  }
+  .gallery-card .art{
+    width:100%;
+    aspect-ratio:4/3;
+    display:block;
+    object-fit:cover;
+  }
+  .gallery-card figcaption{
+    padding:16px 18px 18px;
+    border-top:1px dashed rgba(23,20,15,0.25);
+  }
+  .gallery-card figcaption strong{
+    display:block;
+    font-family:var(--display);
+    font-size:15px;
+    letter-spacing:0.02em;
+    text-transform:uppercase;
+    color:var(--ink);
+  }
+  .gallery-card figcaption span{
+    display:block;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.05em;
+    color:var(--teal);
+    margin-top:5px;
+  }
+
+  /* ---------- ai assistant widget ---------- */
+  .assist-fab{
+    position:fixed;
+    right:22px; bottom:22px;
+    z-index:60;
+    width:58px; height:58px;
+    border-radius:50%;
+    background:var(--red);
+    border:1px solid rgba(242,235,218,0.25);
+    color:var(--paper);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    box-shadow:0 8px 24px rgba(0,0,0,0.35);
+    transition:transform .15s ease, background .15s ease;
+  }
+  .assist-fab:hover{ transform:translateY(-2px); background:#a83025; }
+  .assist-fab .regmark{ width:24px; height:24px; }
+  .assist-fab .close-ico{ display:none; }
+  .assist-fab[aria-expanded="true"] .regmark{ display:none; }
+  .assist-fab[aria-expanded="true"] .close-ico{ display:block; }
+
+  .assist-panel{
+    position:fixed;
+    right:22px; bottom:92px;
+    z-index:59;
+    width:min(360px, calc(100vw - 44px));
+    max-height:min(520px, calc(100vh - 140px));
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:4px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,0.45);
+    transform:translateY(12px) scale(0.98);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .18s ease, transform .18s ease;
+  }
+  .assist-panel.open{
+    opacity:1;
+    transform:translateY(0) scale(1);
+    pointer-events:auto;
+  }
+  .assist-panel::before{
+    content:"";
+    display:block;
+    height:1px;
+    background-image:repeating-linear-gradient(90deg, rgba(23,20,15,0.35) 0 6px, transparent 6px 12px);
+  }
+  .assist-head{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:16px 18px;
+    border-bottom:1px dashed rgba(23,20,15,0.25);
+  }
+  .assist-head .regmark{ color:var(--red); }
+  .assist-head-text{ flex:1; }
+  .assist-head-text strong{
+    display:block;
+    font-family:var(--display);
+    font-size:15px;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+  }
+  .assist-head-text span{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:0.08em;
+    color:var(--teal);
+  }
+  .assist-body{
+    flex:1;
+    overflow-y:auto;
+    padding:16px 18px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .msg{
+    max-width:85%;
+    padding:10px 13px;
+    border-radius:3px;
+    font-size:13.5px;
+    line-height:1.45;
+  }
+  .msg-bot{
+    align-self:flex-start;
+    background:var(--paper-dim);
+    border:1px solid rgba(23,20,15,0.1);
+  }
+  .msg-user{
+    align-self:flex-end;
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .msg-typing{
+    align-self:flex-start;
+    display:flex;
+    gap:4px;
+    padding:12px 13px;
+    background:var(--paper-dim);
+    border-radius:3px;
+  }
+  .msg-typing span{
+    width:5px; height:5px; border-radius:50%;
+    background:var(--ink);
+    opacity:0.4;
+    animation:typing-dot 1s infinite ease-in-out;
+  }
+  .msg-typing span:nth-child(2){ animation-delay:.15s; }
+  .msg-typing span:nth-child(3){ animation-delay:.3s; }
+  @keyframes typing-dot{ 0%,60%,100%{ opacity:0.25; transform:translateY(0);} 30%{ opacity:0.9; transform:translateY(-2px);} }
+
+  .assist-foot{
+    display:flex;
+    gap:8px;
+    padding:14px;
+    border-top:1px dashed rgba(23,20,15,0.25);
+  }
+  .assist-foot textarea{
+    flex:1;
+    resize:none;
+    border:1px solid rgba(23,20,15,0.2);
+    border-radius:3px;
+    padding:9px 11px;
+    font-family:var(--body);
+    font-size:13.5px;
+    background:#fff;
+    color:var(--ink);
+    height:40px;
+  }
+  .assist-foot button{
+    font-family:var(--mono);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.06em;
+    background:var(--red);
+    color:var(--paper);
+    border:none;
+    border-radius:3px;
+    padding:0 16px;
+    cursor:pointer;
+  }
+  .assist-foot button:hover{ background:#a83025; }
+  .assist-foot button:disabled{ opacity:0.5; cursor:default; }
+
+  .mic-btn{
+    flex-shrink:0;
+    width:40px; height:40px;
+    border-radius:3px;
+    border:1px solid rgba(23,20,15,0.2);
+    background:#fff;
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .mic-btn:hover{ border-color:var(--teal); color:var(--teal); }
+  .mic-btn svg{ width:18px; height:18px; }
+  .mic-btn.listening{
+    background:var(--red);
+    border-color:var(--red);
+    color:var(--paper);
+    animation:mic-pulse 1.1s infinite ease-in-out;
+  }
+  .mic-btn:disabled{ opacity:0.35; cursor:not-allowed; }
+  @keyframes mic-pulse{
+    0%,100%{ box-shadow:0 0 0 0 rgba(196,58,46,0.45); }
+    50%{ box-shadow:0 0 0 7px rgba(196,58,46,0); }
+  }
+
+  .sound-toggle{
+    flex-shrink:0;
+    width:30px; height:30px;
+    border-radius:50%;
+    border:1px solid rgba(23,20,15,0.2);
+    background:transparent;
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+  }
+  .sound-toggle svg{ width:15px; height:15px; }
+  .sound-toggle.muted{ color:var(--red); border-color:var(--red); }
+  .listening-tag{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:0.06em;
+    color:var(--red);
+    padding:0 14px 8px;
+    display:none;
+  }
+  .listening-tag.show{ display:block; }
+
+  @media (max-width:640px){
+    .nav-links{
+      position:absolute; top:100%; left:0; right:0;
+      flex-direction:column; align-items:flex-start;
+      background:var(--ink); padding:20px 24px;
+      border-bottom:1px solid var(--line);
+      gap:18px;
+      display:none;
+    }
+    .nav-links.open{ display:flex; }
+    .nav-links .btn{ width:100%; justify-content:center; }
+    .menu-toggle{ display:block; }
+    .hero{ padding-block:64px 56px; }
+    .hero-marks{ display:none; }
+    .service-grid{ grid-template-columns:1fr; }
+    .why-strip{ grid-template-columns:1fr; }
+    .section{ padding-block:64px; }
+    .cta-head{ align-items:flex-start; }
+    .assist-panel{
+      right:12px; left:12px; bottom:86px;
+      width:auto;
+    }
+    .assist-fab{ right:16px; bottom:16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">RADJO<span>KAOS ADVERTISING · JAMBI</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">MENU</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#layanan">Layanan</a></li>
+      <li><a href="#galeri">Galeri</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+      <li><a class="btn btn-primary" href="https://wa.me/6281174860070" target="_blank" rel="noopener">Chat WhatsApp</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-marks" aria-hidden="true">
+      <svg class="regmark" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><line x1="8" y1="0" x2="8" y2="16"/><line x1="0" y1="8" x2="16" y2="8"/></svg>
+      <svg class="regmark" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><line x1="8" y1="0" x2="8" y2="16"/><line x1="0" y1="8" x2="16" y2="8"/></svg>
+      <svg class="regmark" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><line x1="8" y1="0" x2="8" y2="16"/><line x1="0" y1="8" x2="16" y2="8"/></svg>
+    </div>
+    <div class="wrap">
+      <span class="eyebrow hero-eyebrow">
+        <svg class="regmark" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><line x1="8" y1="0" x2="8" y2="16"/><line x1="0" y1="8" x2="16" y2="8"/></svg>
+        Percetakan &amp; Reklame — Jambi
+      </span>
+      <h1 class="hero-title">
+        <span class="plate plate-1" data-text="RADJO">RADJO</span>
+        <span class="plate plate-2" data-text="KAOS ADVERTISING">KAOS ADVERTISING</span>
+      </h1>
+      <p class="hero-sub">Sablon kaos satuan, baliho, banner, cetak 3D, dan laser cutting — semua kebutuhan cetak dan reklame Anda, kami kerjakan di satu tempat.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://wa.me/6281174860070" target="_blank" rel="noopener">Chat via WhatsApp</a>
+        <a class="btn btn-ghost" href="#layanan">Lihat Layanan</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="tentang">
+    <div class="wrap about-grid">
+      <div>
+        <span class="eyebrow">
+          <svg class="regmark" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><line x1="8" y1="0" x2="8" y2="16"/><line x1="0" y1="8" x2="16" y2="8"/></svg>
+          Tentang Kami
+        </span>
+        <h2 style="font-family:var(--display); font-size:clamp(30px,4.5vw,44px); text-transform:uppercase; margin-top:14px; line-height:1.05;">Satu Pintu, Segala Cetak.</h2>
+        <div class="about-copy">
+          <p>Radjo Kaos Advertising adalah solusi periklanan satu pintu di Jambi. Kami menghadirkan hasil cetak berkualitas dengan pengerjaan rapi dan tepat waktu — dari sablon kaos satuan, baliho, banner, hingga cetak 3D dan laser cutting. Setiap detail berbicara tentang identitas brand Anda, dan itu yang kami jaga di setiap proses cetak.</p>
+          <p>Didukung tim berpengalaman dan peralatan modern, kami melayani pelaku usaha, event organizer, hingga perorangan yang menginginkan hasil profesional tanpa ribet berpindah vendor. Kepuasan dan kepercayaan pelanggan adalah prioritas kami di setiap lembar yang keluar dari mesin cetak.</p>
+        </div>
+      </div>
+      <div class="swatch-board" aria-hidden="true">
+        <div class="swatch"><span class="dot"></span>MERAH</div>
+        <div class="swatch"><span class="dot"></span>KUNING</div>
+        <div class="swatch"><span class="dot"></span>TEAL</div>
+        <div class="swatch"><span class="dot"></span>PUTIH</div>
+        <div class="swatch">REG</div>
+        <div class="swatch"><span class="dot"></span>CLEAR</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section section-alt" id="layanan">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">
+          <svg class="regmark" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><line x1="8" y1="0" x2="8" y2="16"/><line x1="0" y1="8" x2="16" y2="8"/></svg>
+          Layanan Kami
+        </span>
+        <h2>Lima Jalur Produksi, Satu Atap.</h2>
+      </div>
+
+      <div class="service-grid">
+
+        <article class="service-card" tabindex="0">
+          <div class="stamp" aria-hidden="true">SIAP<br>CETAK</div>
+          <div class="card-top">
+            <span class="card-code">SBL</span>
+            <svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 6 L24 10 L32 6 L40 12 L34 18 L34 42 L14 42 L14 18 L8 12 Z"/></svg>
+          </div>
+          <h3>Sablon Kaos Satuan</h3>
+          <p>Wujudkan desainmu jadi kaos berkualitas, mulai dari satu pcs. Cocok untuk komunitas, event, atau brand pribadi.</p>
+          <div class="card-spec">MULAI 1 PCS</div>
+        </article>
+
+        <article class="service-card" tabindex="0">
+          <div class="stamp" aria-hidden="true">SIAP<br>CETAK</div>
+          <div class="card-top">
+            <span class="card-code">BLH</span>
+            <svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="10" width="36" height="20" rx="1"/><line x1="16" y1="30" x2="14" y2="42"/><line x1="32" y1="30" x2="34" y2="42"/></svg>
+          </div>
+          <h3>Baliho</h3>
+          <p>Tampil besar, terlihat jelas. Baliho tahan cuaca dengan warna tajam untuk promosi yang menarik dari kejauhan.</p>
+          <div class="card-spec">TAHAN CUACA</div>
+        </article>
+
+        <article class="service-card" tabindex="0">
+          <div class="stamp" aria-hidden="true">SIAP<br>CETAK</div>
+          <div class="card-top">
+            <span class="card-code">BNR</span>
+            <svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="10" y="6" width="28" height="36" rx="1"/><line x1="16" y1="16" x2="32" y2="16"/><line x1="16" y1="24" x2="32" y2="24"/></svg>
+          </div>
+          <h3>Banner</h3>
+          <p>Solusi promosi praktis untuk toko, acara, hingga pameran. Cetak cepat, hasil rapi, siap pasang kapan saja.</p>
+          <div class="card-spec">CETAK CEPAT</div>
+        </article>
+
+        <article class="service-card" tabindex="0">
+          <div class="stamp" aria-hidden="true">SIAP<br>CETAK</div>
+          <div class="card-top">
+            <span class="card-code">3DP</span>
+            <svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M24 6 L40 15 V33 L24 42 L8 33 V15 Z"/><path d="M8 15 L24 24 L40 15"/><line x1="24" y1="24" x2="24" y2="42"/></svg>
+          </div>
+          <h3>Cetak 3D</h3>
+          <p>Ubah ide menjadi objek nyata. Print 3D presisi tinggi untuk prototipe hingga merchandise custom.</p>
+          <div class="card-spec">PRESISI TINGGI</div>
+        </article>
+
+        <article class="service-card" tabindex="0">
+          <div class="stamp" aria-hidden="true">SIAP<br>CETAK</div>
+          <div class="card-top">
+            <span class="card-code">LSR</span>
+            <svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 24 L14 24 L18 12 L24 36 L28 20 L32 28 L36 24 L42 24"/></svg>
+          </div>
+          <h3>Laser Cutting</h3>
+          <p>Potongan presisi untuk material custom — akrilik, kayu, hingga bahan lain untuk signage dan dekorasi.</p>
+          <div class="card-spec">MULTI MATERIAL</div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" id="galeri">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">
+          <svg class="regmark" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><line x1="8" y1="0" x2="8" y2="16"/><line x1="0" y1="8" x2="16" y2="8"/></svg>
+          Galeri Hasil
+        </span>
+        <h2>Contoh Hasil Cetak Kami</h2>
+      </div>
+
+      <div class="gallery-grid">
+
+        <figure class="gallery-card">
+          <img class="art" src="https://images.unsplash.com/photo-1663433567177-9f94be0bff4c?fm=jpg&q=80&w=1200&auto=format&fit=crop" alt="Proses sablon kaos" loading="lazy">
+          <figcaption>
+            <strong>Sablon Kaos</strong>
+            <span>CETAK RAPI · WARNA TAHAN LAMA</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card">
+          <img class="art" src="https://images.unsplash.com/photo-1743670476920-81ca1b70a4ba?fm=jpg&q=80&w=1200&auto=format&fit=crop" alt="Baliho di pinggir jalan" loading="lazy">
+          <figcaption>
+            <strong>Baliho</strong>
+            <span>TAHAN CUACA · TERLIHAT DARI JAUH</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card">
+          <img class="art" src="https://images.unsplash.com/photo-1767818375694-f11e66cf5bd3?fm=jpg&q=80&w=1200&auto=format&fit=crop" alt="Banner dan spanduk terpasang" loading="lazy">
+          <figcaption>
+            <strong>Banner</strong>
+            <span>CETAK CEPAT · SIAP PASANG</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card">
+          <img class="art" src="https://images.unsplash.com/photo-1758387933125-5ac945b4e2cd?fm=jpg&q=80&w=1200&auto=format&fit=crop" alt="Proses cetak 3D" loading="lazy">
+          <figcaption>
+            <strong>Cetak 3D</strong>
+            <span>PRESISI TINGGI · CUSTOM DESAIN</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card">
+          <img class="art" src="https://images.unsplash.com/photo-1735665096798-0249c9c0f194?fm=jpg&q=80&w=1200&auto=format&fit=crop" alt="Hasil laser cutting kayu" loading="lazy">
+          <figcaption>
+            <strong>Laser Cutting</strong>
+            <span>MULTI MATERIAL · POTONGAN RAPI</span>
+          </figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section" style="padding-block:0 0;">
+    <div class="wrap" style="padding-block:88px;">
+      <div class="section-head" style="margin-bottom:36px;">
+        <span class="eyebrow">
+          <svg class="regmark" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><line x1="8" y1="0" x2="8" y2="16"/><line x1="0" y1="8" x2="16" y2="8"/></svg>
+          Kenapa Radjo
+        </span>
+      </div>
+      <div class="why-strip">
+        <div class="why-item">
+          <svg class="regmark" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><line x1="8" y1="0" x2="8" y2="16"/><line x1="0" y1="8" x2="16" y2="8"/></svg>
+          <h3>Satu Pintu</h3>
+          <p>Sablon, reklame, hingga fabrikasi digital ditangani dalam satu tempat.</p>
+        </div>
+        <div class="why-item">
+          <svg class="regmark" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><line x1="8" y1="0" x2="8" y2="16"/><line x1="0" y1="8" x2="16" y2="8"/></svg>
+          <h3>Tanpa Minimum Order</h3>
+          <p>Butuh satu kaos atau satu banner saja? Tetap kami kerjakan.</p>
+        </div>
+        <div class="why-item">
+          <svg class="regmark" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><line x1="8" y1="0" x2="8" y2="16"/><line x1="0" y1="8" x2="16" y2="8"/></svg>
+          <h3>Presisi &amp; Rapi</h3>
+          <p>Registrasi warna dan potongan diperiksa sebelum sampai ke tangan Anda.</p>
+        </div>
+        <div class="why-item">
+          <svg class="regmark" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><line x1="8" y1="0" x2="8" y2="16"/><line x1="0" y1="8" x2="16" y2="8"/></svg>
+          <h3>Tepat Waktu</h3>
+          <p>Estimasi jelas di awal, dan kami pegang komitmen tenggat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / FOOTER -->
+  <footer class="cta-footer" id="kontak">
+    <div class="wrap">
+      <div class="cta-head">
+        <div>
+          <h2>Siap Cetak Bareng Radjo?</h2>
+          <p>Kirim desain atau ide Anda — kami bantu wujudkan dari kaos satuan sampai reklame besar.</p>
+        </div>
+        <a class="btn btn-primary" href="https://wa.me/6281174860070" target="_blank" rel="noopener">Chat via WhatsApp</a>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-block">
+          <span class="eyebrow">WhatsApp</span>
+          <p><a href="https://wa.me/6281174860070" target="_blank" rel="noopener">+62 811-7486-070</a></p>
+        </div>
+        <div class="contact-block">
+          <span class="eyebrow">Alamat</span>
+          <p>Jambi, Indonesia</p>
+        </div>
+        <div class="contact-block">
+          <span class="eyebrow">Instagram</span>
+          <p><a href="#">@radjokaos.advertising</a></p>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="bottom-left">
+          <svg class="regmark" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><line x1="8" y1="0" x2="8" y2="16"/><line x1="0" y1="8" x2="16" y2="8"/></svg>
+          RADJO KAOS ADVERTISING
+        </div>
+        <div>© 2026 · JAMBI, INDONESIA</div>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<!-- AI ASSISTANT WIDGET -->
+<button class="assist-fab" id="assistFab" aria-expanded="false" aria-controls="assistPanel" aria-label="Buka asisten Radjo">
+  <svg class="regmark" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><line x1="8" y1="0" x2="8" y2="16"/><line x1="0" y1="8" x2="16" y2="8"/></svg>
+  <svg class="close-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="4" x2="16" y2="16"/><line x1="16" y1="4" x2="4" y2="16"/></svg>
+</button>
+
+<div class="assist-panel" id="assistPanel" role="dialog" aria-label="Asisten Radjo Kaos Advertising">
+  <div class="assist-head">
+    <svg class="regmark" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><line x1="8" y1="0" x2="8" y2="16"/><line x1="0" y1="8" x2="16" y2="8"/></svg>
+    <div class="assist-head-text">
+      <strong>Asisten Radjo</strong>
+      <span>ONLINE · BALAS CEPAT</span>
+    </div>
+    <button type="button" class="sound-toggle" id="replayBtn" aria-label="Putar ulang suara bujang" title="Putar ulang suara bujang">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+    </button>
+    <button type="button" class="sound-toggle" id="soundToggle" aria-pressed="false" aria-label="Matikan suara asisten" title="Matikan/hidupkan suara">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M16 8a5 5 0 0 1 0 8"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+    </button>
+  </div>
+  <div class="assist-body" id="assistBody">
+    <div class="msg msg-bot">Woi, sayo bujang, kau nak pesan apo? 👋 Tanyo be apo yang kau nak — sablon kaos, baliho, banner, cetak 3D, ke laser cutting, sayo bantu jelasin.</div>
+  </div>
+  <div class="listening-tag" id="listeningTag">MENDENGAR... BICARO BE</div>
+  <form class="assist-foot" id="assistForm">
+    <textarea id="assistInput" placeholder="Ketik atau tekan mic tuk ngomong..." aria-label="Tulis pesan"></textarea>
+    <button type="button" class="mic-btn" id="micBtn" aria-label="Pesan suara" title="Ngomong ke asisten">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path d="M19 11a7 7 0 0 1-14 0"/><line x1="12" y1="18" x2="12" y2="22"/></svg>
+    </button>
+    <button type="submit" id="assistSend">KIRIM</button>
+  </form>
+</div>
+
+<script>
+  var toggle = document.getElementById('menuToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function(){
+    var isOpen = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', isOpen);
+  });
+  links.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // ---------- AI assistant widget ----------
+  (function(){
+    var fab = document.getElementById('assistFab');
+    var panel = document.getElementById('assistPanel');
+    var body = document.getElementById('assistBody');
+    var form = document.getElementById('assistForm');
+    var input = document.getElementById('assistInput');
+    var sendBtn = document.getElementById('assistSend');
+    var micBtn = document.getElementById('micBtn');
+    var soundToggle = document.getElementById('soundToggle');
+    var replayBtn = document.getElementById('replayBtn');
+    var listeningTag = document.getElementById('listeningTag');
+
+    var GREETING = 'Woi, sayo bujang, kau nak pesan apo? Tanyo be apo yang kau nak — sablon kaos, baliho, banner, cetak 3D, ke laser cutting, sayo bantu jelasin.';
+    var history = [{ role: 'assistant', content: GREETING }];
+    var hasGreeted = false;
+    var muted = false;
+    var lastSpoken = GREETING;
+    var voicesReady = false;
+
+    var SYSTEM_PROMPT = "Kau adalah 'Asisten Radjo', asisten virtual untuk Radjo Kaos Advertising, usaha percetakan dan reklame satu pintu di Jambi, Indonesia. Layanan yang tersedia: (1) Sablon Kaos Satuan - bisa pesan mulai dari 1 pcs, (2) Baliho - tahan cuaca, warna tajam, (3) Banner - cetak cepat untuk toko/acara/pameran, (4) Cetak 3D - presisi tinggi untuk prototipe dan merchandise custom, (5) Laser Cutting - potong presisi untuk akrilik, kayu, dan material lain untuk signage/dekorasi. Gaya bicara kau santai, ramah, dan pakai logat Melayu Jambi (pakai kata-kata seperti 'sayo', 'kau', 'apo', 'nian', 'jugo', 'cak mano', 'nak') tapi tetap sopan, jelas, dan gampang dipahami — jangan berlebihan sampai susah dimengerti. Jawaban singkat dan padat, 2-4 kalimat, karena akan dibacakan dengan suara. Kalau ditanya harga pasti atau mau order beneran, arahkan pelanggan untuk chat WhatsApp toko lewat tombol di website supaya bisa dibantu langsung. Jangan mengarang harga atau waktu pengerjaan yang pasti karena kau tidak tahu detail itu.";
+
+    /* ---- text-to-speech: bujang greets in a male voice ---- */
+    var maleVoice = null;
+    var ttsSupported = 'speechSynthesis' in window;
+
+    function pickMaleVoice(){
+      if(!ttsSupported) return null;
+      var voices = window.speechSynthesis.getVoices();
+      if(!voices.length) return null;
+      voicesReady = true;
+      var idVoices = voices.filter(function(v){ return v.lang && v.lang.toLowerCase().indexOf('id') === 0; });
+      var pool = idVoices.length ? idVoices : voices;
+      var male = pool.find(function(v){ return /male|pria|laki/i.test(v.name) && !/female|wanita/i.test(v.name); });
+      if(male) return male;
+      return pool[0] || voices[0];
+    }
+
+    function speakText(text){
+      lastSpoken = text;
+      if(muted) return;
+      if(!ttsSupported){
+        addMessage('Ampun, browser kau idak dukung suaro (Web Speech API). Coba pakai Chrome atau Edge yo.', 'assistant');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      var utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'id-ID';
+      utter.pitch = 0.75;
+      utter.rate = 0.98;
+      utter.volume = 1;
+      if(!maleVoice) maleVoice = pickMaleVoice();
+      if(maleVoice) utter.voice = maleVoice;
+      utter.onerror = function(){
+        addMessage('Suaro sayo idak keluar siko. Cek volume perangkat kau, atau pastikan file ini dibuka langsung di browser (bukan di dalam preview chat) — tekan tombol putar ulang tuk cubo lagi.', 'assistant');
+      };
+      // Chrome sometimes needs a resume() nudge, especially on the very first call.
+      window.speechSynthesis.resume();
+      window.speechSynthesis.speak(utter);
+    }
+
+    if(ttsSupported){
+      // Voices often load asynchronously — grab them as soon as they're ready.
+      maleVoice = pickMaleVoice();
+      window.speechSynthesis.onvoiceschanged = function(){ maleVoice = pickMaleVoice(); };
+    }
+
+    replayBtn.addEventListener('click', function(){
+      muted = false;
+      soundToggle.classList.remove('muted');
+      soundToggle.setAttribute('aria-pressed', 'false');
+      speakText(lastSpoken || GREETING);
+    });
+
+    soundToggle.addEventListener('click', function(){
+      muted = !muted;
+      soundToggle.classList.toggle('muted', muted);
+      soundToggle.setAttribute('aria-pressed', muted);
+      if(muted && ttsSupported) window.speechSynthesis.cancel();
+    });
+
+    function scrollToBottom(){ body.scrollTop = body.scrollHeight; }
+
+    function addMessage(text, role){
+      var div = document.createElement('div');
+      div.className = 'msg ' + (role === 'user' ? 'msg-user' : 'msg-bot');
+      div.textContent = text;
+      body.appendChild(div);
+      scrollToBottom();
+    }
+
+    function showTyping(){
+      var t = document.createElement('div');
+      t.className = 'msg-typing';
+      t.id = 'typingIndicator';
+      t.innerHTML = '<span></span><span></span><span></span>';
+      body.appendChild(t);
+      scrollToBottom();
+    }
+    function hideTyping(){
+      var t = document.getElementById('typingIndicator');
+      if(t) t.remove();
+    }
+
+    fab.addEventListener('click', function(){
+      var isOpen = panel.classList.toggle('open');
+      fab.setAttribute('aria-expanded', isOpen);
+      if(isOpen){
+        setTimeout(function(){ input.focus(); }, 150);
+        if(!hasGreeted){
+          hasGreeted = true;
+          speakText(GREETING);
+        }
+      }
+    });
+
+    function sendMessage(text){
+      addMessage(text, 'user');
+      history.push({ role: 'user', content: text });
+      sendBtn.disabled = true;
+      showTyping();
+
+      fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-6',
+          max_tokens: 1000,
+          system: SYSTEM_PROMPT,
+          messages: history
+        })
+      })
+      .then(function(res){ return res.json(); })
+      .then(function(data){
+        hideTyping();
+        var replyText = 'Ampun, sayo lagi gangguan siko. Coba chat WhatsApp be yo, biar cepat dibantu.';
+        if(data && data.content){
+          replyText = data.content
+            .filter(function(block){ return block.type === 'text'; })
+            .map(function(block){ return block.text; })
+            .join('\n');
+        }
+        addMessage(replyText, 'assistant');
+        history.push({ role: 'assistant', content: replyText });
+        speakText(replyText);
+      })
+      .catch(function(){
+        hideTyping();
+        var fallback = 'Ampun, sayo lagi gangguan siko. Coba chat WhatsApp be yo, biar cepat dibantu.';
+        addMessage(fallback, 'assistant');
+        speakText(fallback);
+      })
+      .finally(function(){
+        sendBtn.disabled = false;
+      });
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var text = input.value.trim();
+      if(!text) return;
+      input.value = '';
+      sendMessage(text);
+    });
+
+    input.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' && !e.shiftKey){
+        e.preventDefault();
+        form.requestSubmit();
+      }
+    });
+
+    /* ---- voice command interaction: mic button ---- */
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(SR){
+      var recognition = new SR();
+      recognition.lang = 'id-ID';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+      var isListening = false;
+
+      micBtn.addEventListener('click', function(){
+        if(isListening){
+          recognition.stop();
+          return;
+        }
+        if('speechSynthesis' in window) window.speechSynthesis.cancel();
+        try{ recognition.start(); } catch(err){ /* already started */ }
+      });
+
+      recognition.addEventListener('start', function(){
+        isListening = true;
+        micBtn.classList.add('listening');
+        listeningTag.classList.add('show');
+      });
+
+      recognition.addEventListener('end', function(){
+        isListening = false;
+        micBtn.classList.remove('listening');
+        listeningTag.classList.remove('show');
+      });
+
+      recognition.addEventListener('result', function(e){
+        var transcript = e.results[0][0].transcript;
+        if(transcript && transcript.trim()){
+          sendMessage(transcript.trim());
+        }
+      });
+
+      recognition.addEventListener('error', function(e){
+        isListening = false;
+        micBtn.classList.remove('listening');
+        listeningTag.classList.remove('show');
+
+        var reason = 'Sayo idak dengar suaro kau nian.';
+        if(e.error === 'not-allowed' || e.error === 'service-not-allowed'){
+          reason = 'Izin mic ditolak/diblokir siko. Buka file website ini langsung di browser (bukan preview chat), lalu izinkan akses mic pas diminta.';
+        } else if(e.error === 'no-speech'){
+          reason = 'Idak ado suaro tedengar. Coba tekan mic lagi, langsung ngomong yo.';
+        } else if(e.error === 'audio-capture'){
+          reason = 'Mic idak ketemu di perangkat kau. Cek dulu mic-nyo tesambung apo idak.';
+        }
+        addMessage(reason, 'assistant');
+      });
+    } else {
+      micBtn.disabled = true;
+      micBtn.title = 'Perintah suara tidak didukung di browser ini';
+    }
+  })();
+</script>
+
+</body>
+</html>
